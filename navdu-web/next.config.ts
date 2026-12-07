@@ -18,9 +18,11 @@ const nextConfig: NextConfig = {
   ...(!staticExport
     ? {
         async headers() {
+          // React dev rejimida eval() ishlatadi (callstack tiklash); production'da eval yo'q — CSP qattiq qoladi.
+          const dev = process.env.NODE_ENV !== "production";
           const csp = [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline'",
+            `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: blob: https:",
             "font-src 'self' data:",
