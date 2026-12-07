@@ -6,6 +6,7 @@ import { legend, scenes, type GroupId } from "@/data";
 import type { UiKey } from "@/lib/i18n";
 import { useI18n } from "./I18n";
 import { rich } from "./rich";
+import VrTour from "./VrTour";
 
 const N = scenes.length - 1;
 const GROUP_IDS: GroupId[] = ["admin", "faculty", "dorm", "sport"];
@@ -440,6 +441,7 @@ export default function Journey() {
               <button type="button" className="btn btn--glass" onClick={startTour}>
                 {t["journey.intro.start"]}
               </button>
+              <VrTour />
             </div>
           )}
         </div>

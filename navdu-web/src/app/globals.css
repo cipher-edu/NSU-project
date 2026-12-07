@@ -308,6 +308,11 @@ h2 {
   gap: 10px;
   margin-top: 6px;
 }
+.vr-error {
+  flex-basis: 100%;
+  font-size: 0.85rem;
+  color: #ffd7d7;
+}
 .panel--side {
   align-items: center;
 }
