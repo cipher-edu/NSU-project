@@ -14,9 +14,10 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 
-# Lokal ma'lumot
+# Lokal ma'lumot (admindan yuklangan fayllar — Docker'da `uploads` volume).
+# Faqat admin papkasi: navdu-web/src/app/uploads/ — bu kod (fayl proksisi), u repozitoriyada bo'lishi shart.
 .data/
-uploads/
+/navdu-admin/uploads/
 coverage/
 test-results/
 playwright-report/
