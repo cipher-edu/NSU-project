@@ -578,10 +578,13 @@ export default function Journey() {
             <span />
             {t["journey.hint"]}
           </div>
-          <button type="button" className="btn btn--glass hud__skip" onClick={skip}>
-            <span className="hud__long">{t["journey.skip"]}</span>
-            <span className="hud__short">{t["journey.skipShort"]}</span> <span aria-hidden="true">↓</span>
-          </button>
+          <div className="hud__actions">
+            <VrTour compact />
+            <button type="button" className="btn btn--glass hud__skip" onClick={skip}>
+              <span className="hud__long">{t["journey.skip"]}</span>
+              <span className="hud__short">{t["journey.skipShort"]}</span> <span aria-hidden="true">↓</span>
+            </button>
+          </div>
         </div>
 
         <nav className="rail" aria-label={t["journey.rail"]}>

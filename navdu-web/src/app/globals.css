@@ -540,6 +540,26 @@ h2 {
 .hud__skip {
   justify-self: end;
 }
+.hud__actions {
+  position: relative;
+  justify-self: end;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.hud__actions .vr-error {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 20, 31, 0.75);
+}
+.vr-btn > span[aria-hidden] {
+  color: var(--primary);
+}
 
 .rail {
   position: absolute;

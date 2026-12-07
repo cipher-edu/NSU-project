@@ -43,7 +43,8 @@ const EYE = 1.6; // ko'z balandligi, m (local-floor)
 
 const plain = (s: string) => s.replace(/<[^>]+>/g, "");
 
-export default function VrTour() {
+/** `compact` — slayder paneli (HUD) uchun: telefonda qisqa "VR" yozuvi. */
+export default function VrTour({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   const [supported, setSupported] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -101,8 +102,22 @@ export default function VrTour() {
   if (!supported) return null;
   return (
     <>
-      <button type="button" className="btn btn--glass" onClick={enter} disabled={busy}>
-        <span aria-hidden="true">◎</span> {t["journey.vr.enter"]}
+      <button
+        type="button"
+        className={`btn btn--glass vr-btn${compact ? " hud__vr" : ""}`}
+        onClick={enter}
+        disabled={busy}
+        aria-label={t["journey.vr.enter"]}
+      >
+        <span aria-hidden="true">◎</span>{" "}
+        {compact ? (
+          <>
+            <span className="hud__long">{t["journey.vr.enter"]}</span>
+            <span className="hud__short">VR</span>
+          </>
+        ) : (
+          t["journey.vr.enter"]
+        )}
       </button>
       {error && (
         <span role="status" className="vr-error">
