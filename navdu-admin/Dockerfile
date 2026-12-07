@@ -15,7 +15,9 @@ COPY . .
 # rewrites (sayt suratlari /img, /nsu ...) build vaqtida hisoblanadi
 ARG SITE_INTERNAL_ORIGIN=http://web:3000
 ENV NEXT_TELEMETRY_DISABLED=1 SITE_INTERNAL_ORIGIN=$SITE_INTERNAL_ORIGIN
-RUN npm run build
+# Next build modullarni yuklaydi, db/client.ts esa production'da DATABASE_URL talab qiladi.
+# Bu soxta manzil faqat build bosqichida: pg Pool ulanishni so'rov kelgandagina ochadi, runner'ga o'tmaydi.
+RUN DATABASE_URL=postgres://build:build@127.0.0.1:1/build npm run build
 
 FROM node:22-alpine AS runner
 LABEL app=navdu-admin

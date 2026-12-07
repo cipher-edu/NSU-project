@@ -141,6 +141,7 @@
  "journey.vr.enter": "Смотреть в VR-шлеме",
  "journey.vr.help": "Наведите луч на кнопку и нажмите курок · стик — смена сцены · B/Y — выход",
  "journey.vr.error": "Не удалось открыть VR-режим",
+ "journey.vr.unsupported": "Для VR-режима откройте сайт в браузере Meta Quest (https://nsuni.uz)",
  "journey.vr.prev": "Назад",
  "journey.vr.next": "Далее",
  "journey.vr.exit": "Выход",

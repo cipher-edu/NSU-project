@@ -33,6 +33,8 @@ services:
     volumes:
       - ./navdu-web/src/content:/seed-src/src/content:ro
       - ./navdu-web/i18n:/seed-src/i18n:ro
+      # Media kutubxonasi seed'i (src/db/seed/media.ts) sayt suratlarini shu yerdan ro'yxatga oladi.
+      - ./navdu-web/public:/seed-src/public:ro
     # db:owner akkaunt mavjud bo'lsa rad etadi — qayta ishga tushirishda bu xato emas.
     command: ["sh", "-c", "npm run db:migrate && npm run db:seed && (npm run db:owner -- --login \"$$OWNER_LOGIN\" --name Administrator || echo 'owner akkaunti allaqachon mavjud')"]
     depends_on:

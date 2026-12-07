@@ -48,7 +48,7 @@ export default function VrTour({ compact = false }: { compact?: boolean }) {
   const { t } = useI18n();
   const [supported, setSupported] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"" | "failed" | "unsupported">("");
   const threeRef = useRef<Promise<typeof THREE_NS> | null>(null);
   const sessionRef = useRef<XRSessionLike | null>(null);
 
@@ -71,9 +71,14 @@ export default function VrTour({ compact = false }: { compact?: boolean }) {
 
   const enter = async () => {
     const xr = getXR();
-    if (!xr || busy) return;
+    if (busy) return;
+    // VR qo'llanmaydigan qurilma (kompyuter, telefon, http): tugma ko'rinadi, bosilganda izoh chiqadi.
+    if (!xr || !supported) {
+      setError((e) => (e === "unsupported" ? "" : "unsupported"));
+      return;
+    }
     setBusy(true);
-    setError(false);
+    setError("");
     let session: XRSessionLike;
     try {
       // requestSession foydalanuvchi bosishi ichida birinchi bo'lib chaqiriladi (transient activation talabi).
@@ -82,7 +87,7 @@ export default function VrTour({ compact = false }: { compact?: boolean }) {
       });
     } catch {
       setBusy(false);
-      setError(true);
+      setError("failed");
       return;
     }
     sessionRef.current = session;
@@ -94,12 +99,18 @@ export default function VrTour({ compact = false }: { compact?: boolean }) {
       const THREE = await (threeRef.current ??= import("three"));
       await run(THREE, session, t as Record<string, string>);
     } catch {
-      setError(true);
+      setError("failed");
       void session.end().catch(() => {});
     }
   };
 
-  if (!supported) return null;
+  // Izoh 6 soniyadan keyin o'zi yopiladi.
+  useEffect(() => {
+    if (!error) return;
+    const id = window.setTimeout(() => setError(""), 6000);
+    return () => window.clearTimeout(id);
+  }, [error]);
+
   return (
     <>
       <button
@@ -121,7 +132,7 @@ export default function VrTour({ compact = false }: { compact?: boolean }) {
       </button>
       {error && (
         <span role="status" className="vr-error">
-          {t["journey.vr.error"]}
+          {error === "unsupported" ? t["journey.vr.unsupported"] : t["journey.vr.error"]}
         </span>
       )}
     </>

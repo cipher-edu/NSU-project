@@ -141,6 +141,7 @@
  "journey.vr.enter": "VR shlemda ko‘rish",
  "journey.vr.help": "Nur bilan tugmani tanlab trigger bosing · stik — sahna almashtirish · B/Y — chiqish",
  "journey.vr.error": "VR rejimini ochib bo‘lmadi",
+ "journey.vr.unsupported": "VR rejimi uchun saytni Meta Quest brauzerida (https://nsuni.uz) oching",
  "journey.vr.prev": "Oldingi",
  "journey.vr.next": "Keyingi",
  "journey.vr.exit": "Chiqish",

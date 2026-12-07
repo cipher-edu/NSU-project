@@ -5,6 +5,7 @@
  */
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { sql } from "drizzle-orm";
 import { media } from "../schema";
 import type { CliDb } from "./connect";
 import { sourceDir } from "./source";
@@ -52,7 +53,12 @@ export async function seedMedia(db: CliDb): Promise<number> {
     .filter((r): r is NonNullable<typeof r> => r !== null);
   let added = 0;
   for (let i = 0; i < rows.length; i += 200) {
-    const res = await db.insert(media).values(rows.slice(i, i + 200)).onConflictDoNothing({ target: media.path }).returning({ id: media.id });
+    // media_path_uq qisman indeks (deleted_at is null) — ON CONFLICT unga shu shart bilan mos keladi.
+    const res = await db
+      .insert(media)
+      .values(rows.slice(i, i + 200))
+      .onConflictDoNothing({ target: media.path, where: sql`deleted_at is null` })
+      .returning({ id: media.id });
     added += res.length;
   }
   return added;

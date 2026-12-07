@@ -141,6 +141,7 @@
  "journey.vr.enter": "View in VR headset",
  "journey.vr.help": "Point the ray at a button and pull the trigger · stick — change scene · B/Y — exit",
  "journey.vr.error": "Could not start VR mode",
+ "journey.vr.unsupported": "To use VR, open the site in the Meta Quest browser (https://nsuni.uz)",
  "journey.vr.prev": "Previous",
  "journey.vr.next": "Next",
  "journey.vr.exit": "Exit",
