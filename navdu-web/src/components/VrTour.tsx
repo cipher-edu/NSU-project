@@ -2,7 +2,10 @@
 
 // Kampus sayohatining VR rejimi (WebXR `immersive-vr`): Meta Quest 2/3/Pro brauzeri va boshqa WebXR shlemlar.
 // Renderlar tekis (360° emas), shuning uchun ular foydalanuvchi oldidagi katta egilgan ekranda ko'rsatiladi.
-// Boshqaruv: o'ng kontroller / o'ng qo'l chimdish — keyingi sahna, chap — oldingi. Chiqish — shlemning Meta tugmasi.
+// Boshqaruv (Quest 2 uchun sozlangan):
+//  - shlem ichidagi panel: "‹ Oldingi · ✕ Chiqish · Keyingi ›" — nur bilan ishora qilib trigger / qo'l chimdish;
+//  - panelga qaratilmagan trigger: o'ng — keyingi, chap — oldingi;
+//  - stik chapga/o'ngga — sahna almashtirish; B yoki Y tugmasi — chiqish; Meta tugmasi ham ishlaydi.
 // WebXR faqat xavfsiz kontekstda ishlaydi (HTTPS yoki localhost): http://IP:port orqali tugma ko'rinmaydi.
 import { useEffect, useRef, useState } from "react";
 import type * as THREE_NS from "three";
@@ -151,8 +154,8 @@ async function run(THREE: typeof THREE_NS, session: XRSessionLike, t: Record<str
   const capMat = new THREE.MeshBasicMaterial({ map: capTex, transparent: true, toneMapped: false });
   const capGeo = new THREE.PlaneGeometry(2.4, (2.4 * 420) / 2048);
   const caption = new THREE.Mesh(capGeo, capMat);
-  caption.position.set(0, 0.85, -2.1);
-  caption.rotation.x = -0.45;
+  caption.position.set(0, 0.86, -2.15);
+  caption.rotation.x = -0.4;
   scene.add(caption);
 
   const drawCaption = (i: number) => {
@@ -223,26 +226,149 @@ async function run(THREE: typeof THREE_NS, session: XRSessionLike, t: Record<str
       });
   };
 
-  // Kontrollerlar va qo'llar: nur chizig'i + select hodisasi.
+  let ended = false;
+  const exit = () => {
+    if (ended) return;
+    ended = true;
+    void session.end().catch(() => {});
+  };
+
+  // Shlem ichidagi boshqaruv paneli: ‹ Oldingi · ✕ Chiqish · Keyingi ›
+  type Kind = "prev" | "exit" | "next";
+  type Btn = { kind: Kind; label: string; mesh: THREE_NS.Mesh; canvas: HTMLCanvasElement; tex: THREE_NS.CanvasTexture; hover: boolean };
+  const BTN_W = 0.56;
+  const BTN_H = 0.17;
+  const btnGeo = new THREE.PlaneGeometry(BTN_W, BTN_H);
+  const drawBtn = (b: Btn) => {
+    const g = b.canvas.getContext("2d")!;
+    const { width: w, height: h } = b.canvas;
+    g.clearRect(0, 0, w, h);
+    const exitBtn = b.kind === "exit";
+    g.fillStyle = exitBtn ? (b.hover ? "#e5484d" : "rgba(150, 36, 42, 0.92)") : b.hover ? "#2f9d6f" : "rgba(9, 20, 31, 0.9)";
+    g.beginPath();
+    g.roundRect(6, 6, w - 12, h - 12, 44);
+    g.fill();
+    g.lineWidth = 6;
+    g.strokeStyle = b.hover ? "#ffffff" : "rgba(255, 255, 255, 0.35)";
+    g.stroke();
+    g.fillStyle = "#ffffff";
+    g.font = "700 64px system-ui, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(b.label, w / 2, h / 2 + 2, w - 60);
+    b.tex.needsUpdate = true;
+  };
+  const btnDefs: [Kind, string][] = [
+    ["prev", `‹  ${t["journey.vr.prev"] ?? ""}`],
+    ["exit", `✕  ${t["journey.vr.exit"] ?? ""}`],
+    ["next", `${t["journey.vr.next"] ?? ""}  ›`],
+  ];
+  const buttons: Btn[] = btnDefs.map(([kind, label], i) => {
+    const c = document.createElement("canvas");
+    c.width = 640;
+    c.height = 194;
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const mesh = new THREE.Mesh(btnGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
+    // Yozuv panelining ostida, qo'l yetadigan balandlikda, foydalanuvchiga qiya.
+    mesh.position.set((i - 1) * (BTN_W + 0.06), 0.47, -1.95);
+    mesh.rotation.x = -0.55;
+    scene.add(mesh);
+    const b: Btn = { kind, label, mesh, canvas: c, tex, hover: false };
+    drawBtn(b);
+    return b;
+  });
+  const btnMeshes = buttons.map((b) => b.mesh);
+  const act = (kind: Kind) => (kind === "exit" ? exit() : go(kind === "prev" ? index - 1 : index + 1));
+
+  // Kontrollerlar va qo'llar: nur chizig'i, panelga ishora va select hodisasi.
+  const RAY_LEN = 2.5;
   const rayGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1)]);
-  const rayMat = new THREE.LineBasicMaterial({ color: 0x7fd1a8, transparent: true, opacity: 0.7 });
+  const rayMat = new THREE.LineBasicMaterial({ color: 0x7fd1a8, transparent: true, opacity: 0.75 });
+  const dotGeo = new THREE.SphereGeometry(0.012, 12, 8);
+  const dotMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const controllers = [0, 1].map((n) => {
     const c = renderer.xr.getController(n);
     const ray = new THREE.Line(rayGeo, rayMat);
-    ray.scale.z = 1.5;
-    c.add(ray);
+    ray.scale.z = RAY_LEN;
+    const dot = new THREE.Mesh(dotGeo, dotMat);
+    dot.visible = false;
+    c.add(ray, dot);
+    c.userData.ray = ray;
+    c.userData.dot = dot;
     c.addEventListener("connected", (e) => {
-      const data = (e as unknown as { data?: { handedness?: string; hand?: unknown } }).data;
+      const data = (e as unknown as { data?: { handedness?: string } }).data;
       c.userData.handedness = data?.handedness ?? "none";
-      ray.visible = !data?.hand; // qo'l kuzatuvida nur ko'rsatilmaydi
+      c.userData.active = true;
     });
     c.addEventListener("disconnected", () => {
-      c.userData.handedness = undefined;
+      c.userData.active = false;
+      c.userData.target = null;
     });
-    c.addEventListener("select", () => go(c.userData.handedness === "left" ? index - 1 : index + 1));
+    c.addEventListener("select", () => {
+      const b = c.userData.target as Btn | null;
+      if (b) act(b.kind);
+      else go(c.userData.handedness === "left" ? index - 1 : index + 1);
+    });
     scene.add(c);
     return c;
   });
+
+  const raycaster = new THREE.Raycaster();
+  const rot = new THREE.Matrix4();
+  const aim = () => {
+    const hovered = new Set<Btn>();
+    for (const c of controllers) {
+      const ray = c.userData.ray as THREE_NS.Line;
+      const dot = c.userData.dot as THREE_NS.Mesh;
+      if (!c.userData.active) {
+        ray.visible = dot.visible = false;
+        continue;
+      }
+      c.updateMatrixWorld(true);
+      rot.identity().extractRotation(c.matrixWorld);
+      raycaster.ray.origin.setFromMatrixPosition(c.matrixWorld);
+      raycaster.ray.direction.set(0, 0, -1).applyMatrix4(rot);
+      const hit = raycaster.intersectObjects(btnMeshes, false)[0];
+      const b = hit ? buttons.find((x) => x.mesh === hit.object) ?? null : null;
+      c.userData.target = b;
+      ray.visible = true;
+      ray.scale.z = hit ? hit.distance : RAY_LEN;
+      dot.visible = !!hit;
+      if (hit) dot.position.set(0, 0, -hit.distance);
+      if (b) hovered.add(b);
+    }
+    for (const b of buttons) {
+      const h = hovered.has(b);
+      if (h === b.hover) continue;
+      b.hover = h;
+      b.mesh.scale.setScalar(h ? 1.08 : 1);
+      drawBtn(b);
+    }
+  };
+
+  // Quest kontroller tugmalari (xr-standard): 5 — B/Y (chiqish), axes[2] — stik (sahna almashtirish).
+  let exitHeld = false;
+  let stickHeld = false;
+  const pollPads = () => {
+    const xs = renderer.xr.getSession();
+    if (!xs) return;
+    let exitNow = false;
+    let stick = 0;
+    for (const src of xs.inputSources) {
+      const gp = src.gamepad;
+      if (!gp) continue;
+      if (gp.buttons[5]?.pressed) exitNow = true;
+      const x = gp.axes[2] ?? 0;
+      if (Math.abs(x) > Math.abs(stick)) stick = x;
+    }
+    if (exitNow && !exitHeld) exit();
+    exitHeld = exitNow;
+    const stickNow = Math.abs(stick) > 0.7;
+    if (stickNow && !stickHeld) go(stick > 0 ? index + 1 : index - 1);
+    if (Math.abs(stick) < 0.3) stickHeld = false;
+    else if (stickNow) stickHeld = true;
+  };
 
   drawCaption(0);
   go(0);
@@ -250,6 +376,8 @@ async function run(THREE: typeof THREE_NS, session: XRSessionLike, t: Record<str
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(0.1, clock.getDelta());
+    aim();
+    pollPads();
     if (pending && brightness <= 0.02) {
       const tx = pending;
       pending = null;
@@ -271,9 +399,17 @@ async function run(THREE: typeof THREE_NS, session: XRSessionLike, t: Record<str
   });
 
   session.addEventListener("end", () => {
+    ended = true;
     token++;
     renderer.setAnimationLoop(null);
     controllers.forEach((c) => scene.remove(c));
+    for (const b of buttons) {
+      b.tex.dispose();
+      (b.mesh.material as THREE_NS.Material).dispose();
+    }
+    btnGeo.dispose();
+    dotGeo.dispose();
+    dotMat.dispose();
     for (const p of cache.values()) void p.then((tx) => tx.dispose()).catch(() => {});
     cache.clear();
     [floorGeo, ringGeo, screenGeo, capGeo, rayGeo].forEach((g) => g.dispose());
