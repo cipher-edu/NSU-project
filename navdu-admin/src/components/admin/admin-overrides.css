@@ -1,0 +1,11 @@
+/*
+ * T2-06: the toast region (D1 Toast.tsx, bottom-right) covered the drawer footer "Saqlash" button.
+ * D2 moves it to the top centre for admin pages; drawers keep their footer free. (D1 may adopt this in Toast.tsx.)
+ */
+div[popover][aria-relevant="additions"][aria-live="polite"] {
+  top: 0.75rem !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+}

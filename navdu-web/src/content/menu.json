@@ -1,0 +1,730 @@
+[
+  {
+    "label": "Universitet",
+    "href": "/pages/about",
+    "external": false,
+    "children": [
+      {
+        "label": "Missiya va maqsad",
+        "href": "/pages/about/mission",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universitetining missiyasi, maqsadi va asosiy qadriyatlari."
+      },
+      {
+        "label": "Rahbariyat",
+        "href": "/pages/about/leadership",
+        "external": false,
+        "children": [
+          {
+            "label": "Rektor murojaati",
+            "href": "/pages/about/rector",
+            "external": false,
+            "children": [],
+            "desc": "Rektor murojaati va rektor ofisi."
+          },
+          {
+            "label": "Boshqaruv organlari",
+            "href": "/pages/about/governance",
+            "external": false,
+            "children": [
+              {
+                "label": "Universitet kengashi",
+                "href": "/pages/about/governance/academic-council",
+                "external": false,
+                "children": [],
+                "desc": "Universitet Kengashi — Navoiy davlat universitetining o‘quv, ilmiy va kadrlar siyosatini belgilovchi oliy jamoaviy boshqaruv organi."
+              },
+              {
+                "label": "Kuzatuv kengashi",
+                "href": "/pages/about/governance/trustees",
+                "external": false,
+                "children": [],
+                "desc": "Kuzatuv kengashi universitet rivojlanishini strategik nazorat qiladi, moliyaviy shaffoflik va hamkorlikni ta’minlaydi."
+              },
+              {
+                "label": "Ilmiy-texnik kengash",
+                "href": "/pages/about/governance/scientific-council",
+                "external": false,
+                "children": [],
+                "desc": "Ilmiy-texnik kengash universitetning tadqiqot ustuvorliklarini belgilaydi, ilmiy etika va loyihalarni nazorat qiladi."
+              },
+              {
+                "label": "Odob-axloq komissiyasi",
+                "href": "/pages/about/governance/ethics",
+                "external": false,
+                "children": [],
+                "desc": "Etika qo‘mitasi universitetda akademik halollik, o‘zaro hurmat va adolatli muomala tamoyillarini himoya qiladi."
+              },
+              {
+                "label": "Qabul komissiyasi",
+                "href": "/pages/about/governance/admission-committee",
+                "external": false,
+                "children": [],
+                "desc": "Qabul komissiyasi Navoiy davlat universitetiga abituriyentlarni qabul qilish jarayonini shaffof va adolatli tashkil etadi."
+              }
+            ],
+            "desc": "Boshqaruv organlari: kengashlar va komissiyalar."
+          }
+        ],
+        "desc": "Universitet rahbariyati va prorektoratlar."
+      },
+      {
+        "label": "Tashkiliy tuzilma",
+        "href": "/pages/about/structure",
+        "external": false,
+        "children": [],
+        "desc": "Universitetning boshqaruv tuzilmasi va prorektoratlar."
+      },
+      {
+        "label": "Bo‘lim va markazlar",
+        "href": "/pages/about/departments",
+        "external": false,
+        "children": [
+          {
+            "label": "Moliya va iqtisod",
+            "href": "/pages/about/departments/finance",
+            "external": false,
+            "children": [],
+            "desc": "Moliyaviy-iqtisodiy rivojlantirish va rejalashtirish."
+          },
+          {
+            "label": "Inson resurslari (HR)",
+            "href": "/pages/about/departments/hr",
+            "external": false,
+            "children": [],
+            "desc": "Inson resurslari bo‘limi universitetning kadrlar siyosati, ishga qabul va xodimlarni rivojlantirish jarayonlarini boshqaradi."
+          },
+          {
+            "label": "Raqamli ta’lim va IT markazi",
+            "href": "/pages/about/departments/it",
+            "external": false,
+            "children": [],
+            "desc": "Raqamli ta’lim texnologiyalari va (IT) markazi."
+          },
+          {
+            "label": "Ta’limni dasturiy ta’minoti",
+            "href": "/pages/about/departments/software",
+            "external": false,
+            "children": [],
+            "desc": "Ta’lim dasturiy ta’minoti va ma’lumotlar bazalari bo‘limi universitetning raqamli ta’lim infratuzilmasini boshqaradi."
+          },
+          {
+            "label": "Tahririyat va nashriyot",
+            "href": "/pages/about/departments/publishing",
+            "external": false,
+            "children": [],
+            "desc": "Tahririyat va nashriyot bo‘limi."
+          },
+          {
+            "label": "Transformatsiya markazi",
+            "href": "/pages/about/departments/transformation",
+            "external": false,
+            "children": [],
+            "desc": "Transformatsiya markazi."
+          },
+          {
+            "label": "Ijro intizomi va axborot-tahlil",
+            "href": "/pages/about/departments/execution-control",
+            "external": false,
+            "children": [],
+            "desc": "Ijro intizomi va axborot-tahlil bo‘limi hujjatlar ijrosi nazorati, tahlil va hisobot tayyorlash bilan shug‘ullanadi."
+          },
+          {
+            "label": "Xo‘jalik bo‘limi",
+            "href": "/pages/about/departments/facilities",
+            "external": false,
+            "children": [],
+            "desc": "Xo‘jalik bo‘limi universitet kampusining obodonligi, ta’minoti va xavfsizligini ta’minlaydi."
+          }
+        ],
+        "desc": "Universitetning bo‘lim, markaz va departamentlari."
+      },
+      {
+        "label": "NDU raqamlarda",
+        "href": "/pages/about/numbers",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti raqamlarda."
+      },
+      {
+        "label": "Universitet tarixi",
+        "href": "/pages/about/history",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti 1992-yilda tashkil etilgan pedagogika institutidan 2024-yilda klassik universitet maqomiga qadar kechgan boy tarixga ega."
+      },
+      {
+        "label": "Hamkorlik",
+        "href": "/pages/about/partnerships",
+        "external": false,
+        "children": [
+          {
+            "label": "Strategik hamkorlar",
+            "href": "/pages/about/partnerships/strategic",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universiteti akademik, ilmiy, sanoat va akademik mobillik yo‘nalishlarida xalqaro strategik hamkorlarni birlashtiradi."
+          },
+          {
+            "label": "Hamkorlar yo‘riqnomasi",
+            "href": "/pages/about/partnerships/directory",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universiteti hamkorlik qiluvchi xalqaro universitetlar va tashkilotlarning yo‘nalishlari bo‘yicha katalogi."
+          },
+          {
+            "label": "Xalqaro aloqalar bo‘limi",
+            "href": "/pages/international/office",
+            "external": false,
+            "children": [],
+            "desc": "Xalqaro hamkorlik bo‘limi va prorektorat."
+          },
+          {
+            "label": "Erasmus+ dasturi",
+            "href": "/pages/about/partnerships/erasmus",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universitetida Erasmus+ dasturi orqali xalqaro mobillik imkoniyatlari, ariza topshirish bosqichlari va savol-javoblar."
+          },
+          {
+            "label": "Muvaffaqiyat hikoyalari",
+            "href": "/pages/about/partnerships/success-stories",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universiteti talabalari va olimlarining xalqaro mobillik, almashinuv va qo‘shma tadqiqotlardagi yutuqlari."
+          }
+        ],
+        "desc": "Universitetning milliy va xalqaro hamkorlik aloqalari."
+      },
+      {
+        "label": "Me’yoriy hujjatlar",
+        "href": "/pages/about/regulations",
+        "external": false,
+        "children": [
+          {
+            "label": "Akademik nizomlar",
+            "href": "/pages/about/regulations/academic",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universitetida o‘quv jarayonini tartibga soluvchi asosiy akademik me’yoriy hujjatlar to‘plami."
+          },
+          {
+            "label": "Qabul qoidalari",
+            "href": "/pages/about/regulations/admission",
+            "external": false,
+            "children": [],
+            "desc": "Navoiy davlat universitetiga abituriyentlarni qabul qilish tartibi, kvotalar, apellyatsiya va ko‘chirish qoidalari."
+          },
+          {
+            "label": "HR va odob-axloq",
+            "href": "/pages/about/regulations/hr-ethics",
+            "external": false,
+            "children": [],
+            "desc": "Universitet xodimlarining xulq-atvori, etika, ishga qabul qilish va korrupsiyaga qarshi kurashish me’yorlari."
+          },
+          {
+            "label": "Moliya va xaridlar",
+            "href": "/pages/about/regulations/financial",
+            "external": false,
+            "children": [],
+            "desc": "Universitetning to‘lov, davlat xaridlari, stipendiya va moliyaviy shaffoflik bo‘yicha me’yoriy hujjatlari."
+          },
+          {
+            "label": "Shablon va shakllar",
+            "href": "/pages/about/regulations/templates",
+            "external": false,
+            "children": [],
+            "desc": "Talabalar va xodimlar uchun eng ko‘p ishlatiladigan rasmiy ariza va hujjat shakllari to‘plami."
+          }
+        ],
+        "desc": "Universitet faoliyatini tartibga soluvchi me’yoriy hujjatlar."
+      },
+      {
+        "label": "Mashhur bitiruvchilar",
+        "href": "/pages/about/alumni",
+        "external": false,
+        "children": [],
+        "desc": "Universitetimiz bitiruvchilari ta’lim, fan, davlat boshqaruvi va biznes sohalarida muvaffaqiyatli faoliyat yuritmoqda."
+      },
+      {
+        "label": "Bo‘sh ish o‘rinlari",
+        "href": "/pages/about/jobs",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti iste’dodli o‘qituvchilar, mutaxassislar va tadqiqotchilarni jamoamizga taklif etadi."
+      },
+      {
+        "label": "Rekvizitlar",
+        "href": "/pages/about/requisites",
+        "external": false,
+        "children": [],
+        "desc": "Universitetning rasmiy rekvizitlari."
+      },
+      {
+        "label": "Qatag‘on qurbonlari xotirasi muzeyi",
+        "href": "/pages/about/repression-museum",
+        "external": false,
+        "children": [],
+        "desc": "Qatag‘on qurbonlari xotirasi muzeyi tarixiy haqiqatni saqlash va yosh avlodga ibrat berishga bag‘ishlangan."
+      }
+    ],
+    "desc": "Navoiy davlat universiteti — 2024-yilda tashkil etilgan, 7 fakultet va 19 500 dan ortiq talabani birlashtirgan zamonaviy klassik universitet."
+  },
+  {
+    "label": "Ilmiy faoliyat",
+    "href": "/pages/research",
+    "external": false,
+    "children": [
+      {
+        "label": "Ilmiy kengash",
+        "href": "/pages/research/council",
+        "external": false,
+        "children": [],
+        "desc": "Universitetning Ilmiy kengashi ilmiy faoliyatning ustuvor yo‘nalishlarini belgilaydi va akademik standartlarni nazorat qiladi."
+      },
+      {
+        "label": "Ilmiy-tadqiqot loyihalari",
+        "href": "/pages/research/projects",
+        "external": false,
+        "children": [],
+        "desc": "Universitetda davlat grantlari va xalqaro hamkorlik doirasida o‘nlab ilmiy loyihalar amalga oshirilmoqda."
+      },
+      {
+        "label": "Doktorantura bo‘limi",
+        "href": "/pages/research/doctorate",
+        "external": false,
+        "children": [],
+        "desc": "Doktorantura bo‘limi PhD va DSc darajalari bo‘yicha ilmiy tadqiqotchilarni tayyorlash jarayonini muvofiqlashtiradi."
+      },
+      {
+        "label": "Avtoreferatlar",
+        "href": "/pages/research/abstracts",
+        "external": false,
+        "children": [],
+        "desc": "Universitetda himoya qilinayotgan dissertatsiyalarning avtoreferatlari bilan tanishing."
+      },
+      {
+        "label": "Ilmiy konferensiyalar",
+        "href": "/pages/research/conferences",
+        "external": false,
+        "children": [],
+        "desc": "Universitet har yili respublika va xalqaro miqyosdagi ilmiy anjumanlar tashkil etadi."
+      },
+      {
+        "label": "Ilmiy jurnallar",
+        "href": "/pages/research/journals",
+        "external": false,
+        "children": [],
+        "desc": "Universitetning ilmiy jurnallari turli sohalardagi original tadqiqotlarni nashr etadi."
+      },
+      {
+        "label": "Iqtidorli talabalar",
+        "href": "/pages/research/talented-students",
+        "external": false,
+        "children": [],
+        "desc": "Iqtidorli talabalar va Talabalar ilmiy jamiyati yosh tadqiqotchilarning ilmiy salohiyatini rivojlantiradi."
+      },
+      {
+        "label": "Innovatsiya va tijoratlashtirish",
+        "href": "/pages/research/innovation",
+        "external": false,
+        "children": [],
+        "desc": "Universitet ilmiy natijalarni amaliyotga joriy etish, startaplar va texnologiyalar transferi orqali innovatsiyalarni rivojlantiradi."
+      },
+      {
+        "label": "Maqolalar",
+        "href": "/pages/articles",
+        "external": false,
+        "children": [],
+        "desc": ""
+      }
+    ],
+    "desc": "Universitetda ilmiy tadqiqotlar, innovatsiya va iqtidorli yoshlarni qo‘llab-quvvatlash mintaqa taraqqiyoti xizmatiga qaratilgan."
+  },
+  {
+    "label": "Qabul",
+    "href": "/pages/admissions",
+    "external": false,
+    "children": [
+      {
+        "label": "NDUda o‘qish",
+        "href": "/pages/admissions/study",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti — bilim, ilm va ma’naviyat bir-biriga uyg‘unlashgan zamonaviy o‘quv maskanida kelajagingizni quring."
+      },
+      {
+        "label": "Fakultetlar",
+        "href": "/faculties",
+        "external": false,
+        "children": [
+          {
+            "label": "Aniq fanlar fakulteti",
+            "href": "/faculties/aniq-fanlar",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "Iqtisodiyot fakulteti",
+            "href": "/faculties/iqtisodiyot",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "Maktabgacha va boshlang‘ich ta’lim fakulteti",
+            "href": "/faculties/maktabgacha-boshlangich",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "San’at va sport fakulteti",
+            "href": "/faculties/sanat-sport",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "Tabiiy fanlar va tibbiyot fakulteti",
+            "href": "/faculties/tabiiy-fanlar-tibbiyot",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "Tarix fakulteti",
+            "href": "/faculties/tarix",
+            "external": false,
+            "children": []
+          },
+          {
+            "label": "Tillar fakulteti",
+            "href": "/faculties/tillar",
+            "external": false,
+            "children": []
+          }
+        ],
+        "desc": "Turli sohalardagi bakalavr va magistr dasturlari. O‘zingizga mos yo‘nalishni tanlang."
+      },
+      {
+        "label": "Bakalavriat",
+        "href": "/pages/education/bachelor",
+        "external": false,
+        "children": [
+          {
+            "label": "Yo‘nalishlar ro‘yxati",
+            "href": "/pages/education/bachelor#yonalishlar",
+            "external": false,
+            "children": []
+          }
+        ],
+        "desc": "Bakalavriat — birinchi bosqich oliy ta’lim: yo‘nalishlar, ta’lim shakllari va qabul."
+      },
+      {
+        "label": "Magistratura",
+        "href": "/pages/education/master",
+        "external": false,
+        "children": [
+          {
+            "label": "Mutaxassisliklar ro‘yxati",
+            "href": "/pages/education/master#yonalishlar",
+            "external": false,
+            "children": []
+          }
+        ],
+        "desc": "Magistratura — ikkinchi bosqich oliy ta’lim: chuqur ixtisoslashuv va ilmiy tayyorgarlik."
+      },
+      {
+        "label": "Doktorantura",
+        "href": "/pages/education/phd-dsc",
+        "external": false,
+        "children": [],
+        "desc": "PhD va DSc — oliy malakali ilmiy va ilmiy-pedagog kadrlar tayyorlash."
+      },
+      {
+        "label": "Kurslar",
+        "href": "/pages/education/courses",
+        "external": false,
+        "children": []
+      },
+      {
+        "label": "Bakalavriatga qabul",
+        "href": "/pages/admissions/bachelor",
+        "external": false,
+        "children": [
+          {
+            "label": "Umumiy ma’lumot",
+            "href": "/pages/admissions/bachelor/general",
+            "external": false,
+            "children": [],
+            "desc": "Bakalavriatga kirish bo‘yicha umumiy ma’lumot: qabul bosqichlari, muhim sanalar va foydali maslahatlar."
+          },
+          {
+            "label": "To‘lov va stipendiyalar",
+            "href": "/pages/admissions/bachelor/tuition",
+            "external": false,
+            "children": [],
+            "desc": "Bakalavriat o‘qish to‘lovlari, davlat granti va stipendiyalar haqida to‘liq ma’lumot."
+          },
+          {
+            "label": "Imtihon dasturi",
+            "href": "/pages/admissions/bachelor/exam",
+            "external": false,
+            "children": [],
+            "desc": "Bakalavriat kirish imtihonlari spetsifikatsiyasi: yo‘nalishlar bo‘yicha fan bloklari va savollar."
+          },
+          {
+            "label": "Namunaviy hujjatlar",
+            "href": "/pages/admissions/bachelor/documents",
+            "external": false,
+            "children": [],
+            "desc": "Bakalavriatga hujjat topshirish uchun kerakli hujjatlar ro‘yxati va namunalar."
+          },
+          {
+            "label": "O‘qishni ko‘chirish",
+            "href": "/pages/admissions/bachelor/transfer",
+            "external": false,
+            "children": [],
+            "desc": "Boshqa oliy ta’lim muassasasidan NDUga o‘qishni ko‘chirish (perevod) tartibi va shartlari."
+          }
+        ],
+        "desc": "Bakalavriatga qabul: bosqichlar, hujjatlar va imtihonlar."
+      },
+      {
+        "label": "Magistraturaga qabul",
+        "href": "/pages/admissions/master",
+        "external": false,
+        "children": [
+          {
+            "label": "Umumiy ma’lumot",
+            "href": "/pages/admissions/master/general",
+            "external": false,
+            "children": [],
+            "desc": "Magistratura qabuli bo‘yicha umumiy ma’lumot: bosqichlar, shartlar va muhim sanalar."
+          },
+          {
+            "label": "To‘lov va stipendiyalar",
+            "href": "/pages/admissions/master/tuition",
+            "external": false,
+            "children": [],
+            "desc": "Magistratura o‘qish to‘lovlari, davlat granti va moliyaviy qo‘llab-quvvatlash imkoniyatlari."
+          }
+        ],
+        "desc": "Magistraturaga qabul: shartlar va dasturlar."
+      },
+      {
+        "label": "Xorijiy talabalar",
+        "href": "/pages/admissions/international",
+        "external": false,
+        "children": [
+          {
+            "label": "Qabul talablari",
+            "href": "/pages/admissions/international/requirements",
+            "external": false,
+            "children": [],
+            "desc": "Xorijiy abituriyentlar uchun NDUga kirish talablari: maqbullik, til va diplom tan olinishi."
+          },
+          {
+            "label": "Viza va kelish",
+            "href": "/pages/admissions/international/visa",
+            "external": false,
+            "children": [],
+            "desc": "Xorijiy talabalar uchun O‘zbekistonga viza olish va yetib kelish bo‘yicha amaliy yo‘riqnoma."
+          },
+          {
+            "label": "To‘lov va stipendiyalar",
+            "href": "/pages/admissions/international/tuition",
+            "external": false,
+            "children": [],
+            "desc": "Xorijiy talabalar uchun o‘qish to‘lovlari va stipendiya imkoniyatlari."
+          }
+        ],
+        "desc": "Xorijiy talabalar uchun qabul ma’lumotlari."
+      },
+      {
+        "label": "Stipendiya va to‘lovlar",
+        "href": "/pages/education/scholarship",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti talabalari uchun davlat stipendiyalari, nomli va ijtimoiy nafaqalar hamda kontrakt to‘lovlari to‘g‘risida to‘liq ma’lumot."
+      },
+      {
+        "label": "Akademik kalendar",
+        "href": "/pages/education/calendar",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universitetining o‘quv yili kalendari: semestr sanalari, imtihon sessiyalari va ta’til davrlari."
+      },
+      {
+        "label": "Registrator ofisi",
+        "href": "/pages/education/registrar",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti registratura ofisi: transkript, o‘qishga tiklash, kredit ko‘chirish va boshqa akademik xizmatlar."
+      },
+      {
+        "label": "Baholash tizimi (GPA)",
+        "href": "/pages/education/grading",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universitetining kredit-modul tizimi asosidagi baholash mezonlari va GPA hisoblash tartibi."
+      },
+      {
+        "label": "Qabul 2026",
+        "href": "/pages/reception",
+        "external": false,
+        "children": [],
+        "desc": ""
+      },
+      {
+        "label": "Translyatsiya",
+        "href": "/pages/brosdcast",
+        "external": false,
+        "children": [],
+        "desc": ""
+      }
+    ],
+    "desc": "Navoiy davlat universitetiga hujjat topshirish — bakalavriat, magistratura va doktorantura bo‘yicha yangi imkoniyatlar sari ilk qadam."
+  },
+  {
+    "label": "Talabalar hayoti",
+    "href": "/pages/student-life",
+    "external": false,
+    "children": [
+      {
+        "label": "Talabalar turar joyi",
+        "href": "/pages/student-life/accommodation",
+        "external": false,
+        "children": [],
+        "desc": "Navoiy davlat universiteti talabalari uchun zamonaviy, qulay va xavfsiz turar joy sharoitlari."
+      },
+      {
+        "label": "Axborot resurs markazi",
+        "href": "/pages/student-life/library",
+        "external": false,
+        "children": [],
+        "desc": "Universitet kutubxonasi va Axborot-resurs markazi — bilim, tadqiqot va raqamli resurslar maskani."
+      },
+      {
+        "label": "Talabalar kengashi",
+        "href": "/pages/student-life/student-council",
+        "external": false,
+        "children": [
+          {
+            "label": "Tuzilma",
+            "href": "/pages/student-life/student-council/structure",
+            "external": false,
+            "children": [],
+            "desc": "Talabalar kengashining tuzilmasi, organlari va asosiy vazifalari bilan tanishing."
+          },
+          {
+            "label": "Saylovlar",
+            "href": "/pages/student-life/student-council/elections",
+            "external": false,
+            "children": [],
+            "desc": "Talabalar kengashi saylovlari — ochiq, adolatli va shaffof jarayon haqida to‘liq ma’lumot."
+          }
+        ],
+        "desc": "Talabalar kengashi — universitetda talabalar ovozi, tashabbusi va o‘zini-o‘zi boshqaruvi."
+      },
+      {
+        "label": "Sport va sog‘lomlashtirish",
+        "href": "/pages/student-life/sports",
+        "external": false,
+        "children": [],
+        "desc": "Sport va sog‘lomlik — universitetda kuch, iroda va jamoaviy ruhni shakllantiruvchi muhit."
+      },
+      {
+        "label": "Karyera va bandlik markazi",
+        "href": "/pages/student-life/career",
+        "external": false,
+        "children": [],
+        "desc": "Karyera va bandlik markazi — talabalarni kasbiy hayotga va muvaffaqiyatli ish topishga tayyorlaydi."
+      },
+      {
+        "label": "Psixologik maslahat markazi",
+        "href": "/pages/student-life/psychology",
+        "external": false,
+        "children": [],
+        "desc": "Psixologik maslahat markazi."
+      },
+      {
+        "label": "Tyutorlik faoliyati",
+        "href": "/pages/student-life/tutoring",
+        "external": false,
+        "children": [],
+        "desc": "Tyutorlik tizimi — har bir talabaga akademik va shaxsiy qo‘llab-quvvatlash."
+      },
+      {
+        "label": "Ma’naviyat va ma’rifat",
+        "href": "/pages/student-life/spirituality",
+        "external": false,
+        "children": [],
+        "desc": "Ma’naviyat va ma’rifat — universitet talabalarida milliy qadriyat va yuksak ruhiyatni tarbiyalash."
+      },
+      {
+        "label": "«Yashil universitet» loyihasi",
+        "href": "/pages/student-life/green",
+        "external": false,
+        "children": [],
+        "desc": "«Yashil universitet» loyihasi — barqaror, ekologik toza va salomatlik uchun qulay kampus yaratish."
+      },
+      {
+        "label": "«Ekofaol talabalar»",
+        "href": "/pages/student-life/eco",
+        "external": false,
+        "children": [],
+        "desc": "«Ekofaol talabalar» harakati — atrof-muhitni asrash uchun yoshlar tashabbusi va birlashuvi."
+      }
+    ],
+    "desc": "Universitetdagi talabalik hayoti — bilim, ijod, sport va do‘stlik uyg‘unlashgan, har bir talaba o‘zini topadigan muhit."
+  },
+  {
+    "label": "Yangiliklar va tadbirlar",
+    "href": null,
+    "external": false,
+    "children": [
+      {
+        "label": "Yangiliklar",
+        "href": "/news",
+        "external": false,
+        "children": [],
+        "desc": "Universitet hayotidan so‘nggi xabarlar, tadbirlar va e’lonlar."
+      },
+      {
+        "label": "Tadbirlar",
+        "href": "/news",
+        "external": false,
+        "children": [],
+        "desc": "Universitet hayotidan so‘nggi xabarlar, tadbirlar va e’lonlar."
+      },
+      {
+        "label": "E’lonlar",
+        "href": "/pages/announcements",
+        "external": false,
+        "children": [],
+        "desc": ""
+      },
+      {
+        "label": "DXSH e’lonlari",
+        "href": "/pages/ppp-announcements",
+        "external": false,
+        "children": [],
+        "desc": ""
+      }
+    ],
+    "desc": "Universitet hayotidan so‘nggi xabarlar, tadbirlar va e’lonlar."
+  },
+  {
+    "label": "Ariza qoldirish",
+    "href": "/#ariza",
+    "external": true,
+    "children": [],
+    "desc": ""
+  },
+  {
+    "label": "Aloqa",
+    "href": "/pages/contact",
+    "external": false,
+    "children": [],
+    "desc": "Biz bilan bog‘lanish."
+  }
+]

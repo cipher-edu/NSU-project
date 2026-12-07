@@ -1,0 +1,12 @@
+node_modules
+.next
+.next-qa
+.data
+uploads
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+test-results
+playwright-report
+coverage

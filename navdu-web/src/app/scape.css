@@ -1,0 +1,254 @@
+/* Me'morlik chizgili fonli bo'limlar (bosh sahifa): katta radiusli och ko'k panel,
+   pastida chiziqli manzara, ustida shisha kartochkalar. */
+
+/* Panel ekranning deyarli butun enini egallaydi; ichidagi mazmun 1280px da qoladi */
+.section--wide {
+  max-width: none;
+  padding-inline: clamp(8px, 1.2vw, 22px);
+}
+
+.scape {
+  --panel: #dfe8f3;
+  --sky-line: #9db3d3;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(24px, 3.4vw, 44px);
+  padding: clamp(32px, 5vw, 72px) max(clamp(14px, 4vw, 64px), calc((100% - 1280px) / 2)) clamp(170px, 23vw, 340px);
+  border-radius: clamp(26px, 3.4vw, 44px);
+  background: linear-gradient(180deg, var(--primary-50) 0%, var(--panel) 100%);
+  overflow: hidden;
+}
+.scape--b {
+  --panel: #e3eaf3;
+  padding-bottom: clamp(150px, 19vw, 290px);
+}
+
+/* Me'moriy chizmalar studyin-uzbekistan.uz saytidan olingan (public/art/).
+   Niqob (mask) sifatida ishlatiladi, shuning uchun rangi palitramizdan beriladi. */
+.scape__art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--sky-line);
+  /* Chizma balandlik bo'yicha to'ldiriladi: panel kengligidan oshgan qismi
+     ikki chetdan teng qirqiladi, markaz doim o'rtada turadi. */
+  -webkit-mask: var(--art) center bottom / auto 100% no-repeat;
+  mask: var(--art) center bottom / auto 100% no-repeat;
+}
+.scape__art--samarkand {
+  --art: url("/art/full-samarkand-pattern-blue.svg");
+  /* keng ekranda chizma panel eniga yetguncha kattalashadi */
+  height: max(clamp(340px, 44vw, 640px), calc(100vw / 2.497));
+  bottom: -1.5%;
+}
+.scape__art--skyline {
+  --art: url("/art/living-skyline.svg");
+  height: max(clamp(250px, 29vw, 420px), calc(100vw / 3.857));
+}
+@media (max-width: 760px) {
+  .scape__art--samarkand {
+    height: clamp(300px, 86vw, 420px);
+  }
+  /* Telefon uchun alohida, tik chizma: kenglik bo'yicha to'ldiriladi */
+  .scape__art--skyline {
+    --art: url("/art/living-skyline-mobile.svg");
+    height: auto;
+    aspect-ratio: 375 / 399;
+    -webkit-mask-size: 100% auto;
+    mask-size: 100% auto;
+  }
+}
+
+.scape__head {
+  display: grid;
+  gap: 14px;
+}
+.scape__head h2 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+.scape__head--center {
+  justify-items: center;
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.scape__head--center .lead {
+  max-width: 36em;
+}
+.scape__head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 32px;
+}
+.scape__head--row > div {
+  display: grid;
+  gap: 14px;
+  max-width: 46rem;
+}
+.scape__head--row .btn {
+  flex: none;
+}
+
+.scape__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+}
+.scape__cards--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.scape__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Shisha kartochka */
+.glass {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: clamp(20px, 2.2vw, 28px);
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 20px 44px -30px rgba(14, 51, 48, 0.35);
+}
+.scape__cards > .reveal {
+  min-width: 0;
+}
+.glass--stat strong {
+  margin-bottom: 4px;
+  font-family: var(--font-display), serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.glass b {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.glass span {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.glass--stat strong span {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.glass--link {
+  padding: 10px 10px 18px;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s,
+    background 0.3s;
+}
+.glass--link b,
+.glass--link span {
+  padding: 0 10px;
+}
+.glass--link b {
+  margin-top: 8px;
+}
+.glass--link span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.glass__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background: var(--primary-100);
+}
+.glass__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.glass--link:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 30px 56px -30px rgba(14, 51, 48, 0.45);
+}
+.glass--link:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 1020px) {
+  .scape__cards--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .scape__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scape__cards--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scape__head--row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .glass--link {
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: 4px;
+    padding: 10px;
+    align-items: center;
+  }
+  .glass--link .glass__img {
+    grid-row: 1 / span 2;
+    aspect-ratio: 1;
+  }
+  .glass--link b {
+    margin-top: 0;
+    align-self: end;
+  }
+  .glass--link span {
+    align-self: start;
+  }
+}
+@media (max-width: 420px) {
+  .scape__cards--four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Tor ekranda raqam chapda, izoh o'ngda — ixcham qator */
+  .glass--stat {
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 16px 18px;
+  }
+  .glass--stat strong {
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: var(--fs-xl);
+  }
+  .glass--stat b {
+    align-self: end;
+  }
+  .glass--stat > span {
+    align-self: start;
+  }
+}

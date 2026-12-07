@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.git
+.claude
+*.tsbuildinfo
+.env
+.env.*
+*.rar
+*.tar.gz
+*.zip
+update.log
+docs
+scripts
+.src

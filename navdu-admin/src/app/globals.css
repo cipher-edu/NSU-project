@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Class/attribute-based dark mode: <html data-theme="dark"> */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tailwind theme → semantic CSS variables (switch with theme). Owner: D1. See docs/DESIGN.md */
+@theme inline {
+  --font-sans: var(--mk-font-sans);
+  --font-mono: var(--mk-font-mono);
+
+  --color-bg: var(--mk-bg);
+  --color-surface: var(--mk-surface);
+  --color-surface-2: var(--mk-surface-2);
+  --color-sunken: var(--mk-sunken);
+  --color-hover: var(--mk-hover);
+  --color-active: var(--mk-active);
+  --color-selected: var(--mk-selected);
+  --color-overlay: var(--mk-overlay);
+
+  --color-fg: var(--mk-fg);
+  --color-muted: var(--mk-fg-muted);
+  --color-subtle: var(--mk-fg-subtle);
+  --color-disabled: var(--mk-fg-disabled);
+  --color-inverse: var(--mk-fg-inverse);
+  --color-link: var(--mk-link);
+
+  --color-line: var(--mk-line);
+  --color-line-strong: var(--mk-line-strong);
+  --color-line-subtle: var(--mk-line-subtle);
+
+  --color-primary: var(--mk-primary);
+  --color-primary-hover: var(--mk-primary-hover);
+  --color-primary-active: var(--mk-primary-active);
+  --color-primary-fg: var(--mk-primary-fg);
+  --color-primary-soft: var(--mk-primary-soft);
+  --color-primary-soft-fg: var(--mk-primary-soft-fg);
+
+  --color-accent: var(--mk-accent);
+  --color-accent-soft: var(--mk-accent-soft);
+  --color-accent-fg: var(--mk-accent-fg);
+
+  --color-success: var(--mk-success);
+  --color-success-soft: var(--mk-success-soft);
+  --color-success-fg: var(--mk-success-fg);
+  --color-success-line: var(--mk-success-line);
+  --color-warning: var(--mk-warning);
+  --color-warning-soft: var(--mk-warning-soft);
+  --color-warning-fg: var(--mk-warning-fg);
+  --color-warning-line: var(--mk-warning-line);
+  --color-danger: var(--mk-danger);
+  --color-danger-hover: var(--mk-danger-hover);
+  --color-danger-soft: var(--mk-danger-soft);
+  --color-danger-fg: var(--mk-danger-fg);
+  --color-danger-line: var(--mk-danger-line);
+  --color-info: var(--mk-info);
+  --color-info-soft: var(--mk-info-soft);
+  --color-info-fg: var(--mk-info-fg);
+  --color-info-line: var(--mk-info-line);
+  --color-violet: var(--mk-violet);
+  --color-violet-soft: var(--mk-violet-soft);
+  --color-violet-fg: var(--mk-violet-fg);
+  --color-violet-line: var(--mk-violet-line);
+  --color-neutral-soft: var(--mk-neutral-soft);
+  --color-neutral-fg: var(--mk-neutral-fg);
+  --color-neutral-line: var(--mk-neutral-line);
+
+  --color-ring: var(--mk-ring);
+
+  --color-nav: var(--mk-nav-bg);
+  --color-nav-fg: var(--mk-nav-fg);
+  --color-nav-muted: var(--mk-nav-fg-muted);
+  --color-nav-hover: var(--mk-nav-hover);
+  --color-nav-active: var(--mk-nav-active-bg);
+  --color-nav-active-fg: var(--mk-nav-active-fg);
+  --color-nav-line: var(--mk-nav-line);
+
+  --color-gold: var(--mk-gold-400);
+  --color-rail-btn: var(--mk-rail-btn);
+  --color-chart-1: var(--mk-chart-1);
+  --color-chart-2: var(--mk-chart-2);
+  --color-chart-3: var(--mk-chart-3);
+  --color-chart-4: var(--mk-chart-4);
+  --color-heat-done: var(--mk-heat-done);
+  --color-heat-warn: var(--mk-heat-warn);
+  --color-heat-empty: var(--mk-heat-empty);
+
+  /* Type scale (ERP: 14px base) */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 14px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 26px;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px;
+  --text-3xl: 28px;
+  --text-3xl--line-height: 34px;
+
+  --radius-xs: var(--mk-radius-xs);
+  --radius-sm: var(--mk-radius-sm);
+  --radius-md: var(--mk-radius-md);
+  --radius-lg: var(--mk-radius-lg);
+  --radius-xl: var(--mk-radius-xl);
+  --radius-panel: var(--mk-radius-panel);
+
+  --shadow-xs: var(--mk-shadow-xs);
+  --shadow-sm: var(--mk-shadow-sm);
+  --shadow-md: var(--mk-shadow-md);
+  --shadow-lg: var(--mk-shadow-lg);
+
+  --ease-standard: var(--mk-ease);
+}
+
+@layer base {
+  html {
+    background: var(--mk-bg);
+    color: var(--mk-fg);
+    font-family: var(--mk-font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mk-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--mk-emerald-200);
+    color: var(--mk-emerald-950);
+  }
+  /* Native dialogs lock page scroll */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: var(--mk-overlay);
+  }
+}
+
+@layer components {
+  .mk-num {
+    font-variant-numeric: tabular-nums;
+  }
+  .mk-focus-inset:focus-visible {
+    outline-offset: -2px;
+  }
+  .mk-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mk-line-strong) transparent;
+  }
+  .mk-nav :focus-visible {
+    outline-color: var(--mk-nav-ring);
+  }
+
+  /* Dialog / drawer motion (progressive: @starting-style) */
+  .mk-dialog {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity var(--mk-dur-base) var(--mk-ease), transform var(--mk-dur-base) var(--mk-ease),
+      overlay var(--mk-dur-base) allow-discrete, display var(--mk-dur-base) allow-discrete;
+  }
+  .mk-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .mk-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+  .mk-drawer {
+    transform: translateX(100%);
+    transition: transform var(--mk-dur-slow) var(--mk-ease), overlay var(--mk-dur-slow) allow-discrete,
+      display var(--mk-dur-slow) allow-discrete;
+  }
+  .mk-drawer[open] {
+    transform: none;
+  }
+  @starting-style {
+    .mk-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+  .mk-drawer-left {
+    transform: translateX(-100%);
+  }
+  @starting-style {
+    .mk-drawer-left[open] {
+      transform: translateX(-100%);
+    }
+  }
+  .mk-dialog::backdrop,
+  .mk-drawer::backdrop {
+    opacity: 0;
+    transition: opacity var(--mk-dur-base) var(--mk-ease), overlay var(--mk-dur-base) allow-discrete,
+      display var(--mk-dur-base) allow-discrete;
+  }
+  .mk-dialog[open]::backdrop,
+  .mk-drawer[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .mk-dialog[open]::backdrop,
+    .mk-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @keyframes mk-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  .mk-skeleton {
+    background: linear-gradient(90deg, var(--mk-sunken) 25%, var(--mk-line) 37%, var(--mk-sunken) 63%);
+    background-size: 400% 100%;
+    animation: mk-shimmer 1.4s ease infinite;
+  }
+  @keyframes mk-toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .mk-toast {
+    animation: mk-toast-in var(--mk-dur-base) var(--mk-ease-out);
+  }
+  @keyframes mk-pop-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .mk-pop {
+    animation: mk-pop-in var(--mk-dur-fast) var(--mk-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    appearance: none;
+  }
+}

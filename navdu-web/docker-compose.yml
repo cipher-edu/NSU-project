@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: navdu-web
+    container_name: navdu-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3060:3000"
+    # Admin panel bilan birga ishlatish uchun asosiy compose: ../docker-compose.yml.
+    # Bu yerda env bo'sh bo'lsa sayt zaxira JSON kontent bilan ishlaydi.
+    environment:
+      ADMIN_API_URL: ${ADMIN_API_URL:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}

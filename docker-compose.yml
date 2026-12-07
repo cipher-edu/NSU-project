@@ -1,0 +1,101 @@
+# NavDU: sayt + admin panel + PostgreSQL (lokal to'liq stek).
+# Ishga tushirish:  docker compose up -d --build
+# Sayt:  http://localhost:3060     Admin: http://localhost:3100
+# Sirlar .env faylida (namuna: .env.example).
+name: navdu
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: navdu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env da kerak}
+      POSTGRES_DB: navdu
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U navdu -d navdu"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Bir martalik: migratsiya, seed (navdu-web kontentidan), owner akkaunti.
+  migrate:
+    build:
+      context: ./navdu-admin
+      target: tools
+    environment:
+      DATABASE_URL: postgres://navdu:${POSTGRES_PASSWORD}@db:5432/navdu
+      SEED_SOURCE_DIR: /seed-src
+      OWNER_LOGIN: ${OWNER_LOGIN:-owner}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?OWNER_PASSWORD .env da kerak}
+    volumes:
+      - ./navdu-web/src/content:/seed-src/src/content:ro
+      - ./navdu-web/i18n:/seed-src/i18n:ro
+    # db:owner akkaunt mavjud bo'lsa rad etadi — qayta ishga tushirishda bu xato emas.
+    command: ["sh", "-c", "npm run db:migrate && npm run db:seed && (npm run db:owner -- --login \"$$OWNER_LOGIN\" --name Administrator || echo 'owner akkaunti allaqachon mavjud')"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  admin:
+    build:
+      context: ./navdu-admin
+      target: runner
+      args:
+        SITE_INTERNAL_ORIGIN: http://web:3000
+    image: navdu-admin
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://navdu:${POSTGRES_PASSWORD}@db:5432/navdu
+      ADMIN_ORIGINS: ${ADMIN_ORIGINS:-http://localhost:3100,http://127.0.0.1:3100}
+      SITE_ORIGINS: ${SITE_ORIGINS:-http://localhost:3060,http://127.0.0.1:3060}
+      SITE_ASSET_ORIGIN: ${SITE_ASSET_ORIGIN:-http://localhost:3060}
+      SITE_PUBLIC_URL: ${SITE_PUBLIC_URL:-http://localhost:3060}
+      SITE_REVALIDATE_URL: http://web:3000/api/revalidate
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?REVALIDATE_SECRET .env da kerak}
+      SECRET_BOX_KEY: ${SECRET_BOX_KEY:?SECRET_BOX_KEY .env da kerak}
+      SESSION_COOKIE_NAME: navdu_admin
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+    ports:
+      - "127.0.0.1:3100:3100"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3100/api/v1/public/content-stamp > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build: ./navdu-web
+    image: navdu-web-cms
+    restart: unless-stopped
+    environment:
+      ADMIN_API_URL: http://admin:3100
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      SITE_ORIGINS: ${SITE_ORIGINS:-http://localhost:3060,http://127.0.0.1:3060}
+    ports:
+      - "127.0.0.1:3060:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/robots.txt > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    depends_on:
+      admin:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  uploads:

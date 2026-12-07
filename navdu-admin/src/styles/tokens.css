@@ -1,0 +1,305 @@
+/*
+ * NavDU admin — design tokens (D1). Palette: navdu-web site (teal #0e6b64, gold #a98a3d).
+ * Layer 1: primitive scales (--mk-<scale>-<step>). Never use directly in components.
+ * Layer 2: semantic tokens (--mk-*) — components and Tailwind theme read only these.
+ * Themes: light (default), dark via [data-theme="dark"] on <html>.
+ * Density: [data-density="compact"] on any ancestor (32px rows) — default comfortable (40px).
+ */
+
+:root {
+  /* ---- Brand: deep emerald ---- */
+  --mk-emerald-50: #e7f0ed;
+  --mk-emerald-100: #d2e6e2;
+  --mk-emerald-200: #a8d1cb;
+  --mk-emerald-300: #6dbcb2;
+  --mk-emerald-400: #2fa597;
+  --mk-emerald-500: #16857b;
+  --mk-emerald-600: #0e6b64;
+  --mk-emerald-700: #0d5a54;
+  --mk-emerald-800: #0d4a46;
+  --mk-emerald-900: #0e3330;
+  --mk-emerald-950: #092624;
+
+  /* ---- Accent: gold (accents only, never body text on light) ---- */
+  --mk-gold-50: #fbf7ea;
+  --mk-gold-100: #f5ecca;
+  --mk-gold-200: #ebd99a;
+  --mk-gold-300: #d8c280;
+  --mk-gold-400: #c2a55a;
+  --mk-gold-500: #a98a3d;
+  --mk-gold-600: #7d6524;
+  --mk-gold-700: #6c5524;
+
+  /* ---- Warm neutrals ---- */
+  --mk-stone-0: #ffffff;
+  --mk-stone-25: #fcfbf9;
+  --mk-stone-50: #f8f7f4;
+  --mk-stone-100: #f1efea;
+  --mk-stone-200: #e5e2db;
+  --mk-stone-300: #d3cfc6;
+  --mk-stone-400: #a9a49a;
+  --mk-stone-500: #7a756b;
+  --mk-stone-600: #5e5a52;
+  --mk-stone-700: #47443e;
+  --mk-stone-800: #2f2d29;
+  --mk-stone-900: #1f1d1a;
+  --mk-stone-950: #141311;
+
+  /* ---- Semantic hues ---- */
+  --mk-green-50: #ecfdf3;
+  --mk-green-200: #a6f4c5;
+  --mk-green-600: #15803d;
+  --mk-green-700: #166534;
+  --mk-amber-50: #fffaeb;
+  --mk-amber-200: #fedf89;
+  --mk-amber-600: #b45309;
+  --mk-amber-700: #92400e;
+  --mk-red-50: #fef3f2;
+  --mk-red-200: #fecdca;
+  --mk-red-600: #c62828;
+  --mk-red-700: #991b1b;
+  --mk-blue-50: #eff6ff;
+  --mk-blue-200: #bfdbfe;
+  --mk-blue-600: #1d4ed8;
+  --mk-blue-700: #1e40af;
+  --mk-violet-50: #f5f3ff;
+  --mk-violet-200: #ddd6fe;
+  --mk-violet-600: #6d28d9;
+  --mk-violet-700: #5b21b6;
+
+  /* ================= Semantic (light) ================= */
+  color-scheme: light;
+  --mk-bg: #f3f3f2;
+  --mk-surface: var(--mk-stone-0);
+  --mk-surface-2: var(--mk-stone-25);
+  --mk-sunken: var(--mk-stone-100);
+  --mk-hover: rgb(20 19 17 / 0.045);
+  --mk-active: rgb(20 19 17 / 0.08);
+  --mk-selected: var(--mk-emerald-50);
+  --mk-overlay: rgb(10 37 35 / 0.42);
+
+  --mk-fg: var(--mk-stone-900);
+  --mk-fg-muted: var(--mk-stone-600);
+  --mk-fg-subtle: var(--mk-stone-500);
+  --mk-fg-disabled: var(--mk-stone-400);
+  --mk-fg-inverse: #ffffff;
+  --mk-link: var(--mk-emerald-600);
+
+  --mk-line: var(--mk-stone-200);
+  --mk-line-strong: var(--mk-stone-300);
+  --mk-line-subtle: var(--mk-stone-100);
+
+  --mk-primary: var(--mk-emerald-700);
+  --mk-primary-hover: var(--mk-emerald-800);
+  --mk-primary-active: var(--mk-emerald-900);
+  --mk-primary-fg: #ffffff;
+  --mk-primary-soft: var(--mk-emerald-50);
+  --mk-primary-soft-fg: var(--mk-emerald-700);
+
+  --mk-accent: var(--mk-gold-400);
+  --mk-accent-soft: var(--mk-gold-50);
+  --mk-accent-fg: var(--mk-gold-700);
+
+  --mk-success: var(--mk-green-600);
+  --mk-success-soft: var(--mk-green-50);
+  --mk-success-fg: var(--mk-green-700);
+  --mk-success-line: var(--mk-green-200);
+  --mk-warning: var(--mk-amber-600);
+  --mk-warning-soft: var(--mk-amber-50);
+  --mk-warning-fg: var(--mk-amber-700);
+  --mk-warning-line: var(--mk-amber-200);
+  --mk-danger: var(--mk-red-600);
+  --mk-danger-hover: var(--mk-red-700);
+  --mk-danger-soft: var(--mk-red-50);
+  --mk-danger-fg: var(--mk-red-700);
+  --mk-danger-line: var(--mk-red-200);
+  --mk-info: var(--mk-blue-600);
+  --mk-info-soft: var(--mk-blue-50);
+  --mk-info-fg: var(--mk-blue-700);
+  --mk-info-line: var(--mk-blue-200);
+  --mk-violet: var(--mk-violet-600);
+  --mk-violet-soft: var(--mk-violet-50);
+  --mk-violet-fg: var(--mk-violet-700);
+  --mk-violet-line: var(--mk-violet-200);
+  --mk-neutral-soft: var(--mk-stone-100);
+  --mk-neutral-fg: var(--mk-stone-700);
+  --mk-neutral-line: var(--mk-stone-200);
+
+  /* Focus ring: emerald-500 on light surfaces (>= 3:1 vs white) */
+  --mk-ring: var(--mk-emerald-500);
+  --mk-ring-danger: var(--mk-red-600);
+
+  /* Shell rails (icon rail + module panel) and top bar. Light: white; dark: slate */
+  --mk-nav-bg: #ffffff;
+  --mk-nav-fg: var(--mk-stone-800);
+  --mk-nav-fg-muted: var(--mk-stone-500);
+  --mk-nav-hover: rgb(20 19 17 / 0.05);
+  --mk-nav-active-bg: var(--mk-emerald-50);
+  --mk-nav-active-fg: var(--mk-emerald-700);
+  --mk-nav-line: var(--mk-stone-200);
+  --mk-nav-ring: var(--mk-emerald-500);
+  --mk-rail-btn: var(--mk-stone-100);
+
+  /* Charts: emerald/teal primary, gold secondary, slate tertiary */
+  --mk-chart-1: var(--mk-emerald-500);
+  --mk-chart-2: var(--mk-gold-400);
+  --mk-chart-3: var(--mk-stone-400);
+  --mk-chart-4: var(--mk-emerald-300);
+  --mk-chart-fill: rgb(51 120 106 / 0.14);
+  /* Heatmap cells */
+  --mk-heat-done: var(--mk-emerald-500);
+  --mk-heat-warn: var(--mk-gold-400);
+  --mk-heat-empty: var(--mk-stone-200);
+
+  /* ---- Typography ---- */
+  --mk-font-sans: "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mk-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* ---- Sizing (4px grid) ---- */
+  --mk-h-xs: 24px;
+  --mk-h-sm: 28px;
+  --mk-h-md: 32px;
+  --mk-h-lg: 40px;
+  --mk-row-h: 40px;
+  --mk-cell-px: 12px;
+  --mk-topbar-h: 52px;
+  --mk-sidebar-w: 248px;
+  --mk-sidebar-w-collapsed: 60px;
+
+  /* ---- Radii ---- */
+  --mk-radius-xs: 4px;
+  --mk-radius-sm: 6px;
+  --mk-radius-md: 8px;
+  --mk-radius-lg: 12px;
+  --mk-radius-xl: 16px;
+  --mk-radius-panel: 22px; /* page panels/cards (light ~24, dark ~16) */
+  --mk-radius-full: 9999px;
+
+  /* ---- Shadows (warm, low) ---- */
+  --mk-shadow-xs: 0 1px 2px rgb(20 19 17 / 0.06);
+  --mk-shadow-sm: 0 1px 3px rgb(20 19 17 / 0.08), 0 1px 2px rgb(20 19 17 / 0.04);
+  --mk-shadow-md: 0 4px 12px -2px rgb(20 19 17 / 0.10), 0 2px 4px -2px rgb(20 19 17 / 0.06);
+  --mk-shadow-lg: 0 16px 40px -8px rgb(20 19 17 / 0.18), 0 4px 12px -4px rgb(20 19 17 / 0.08);
+
+  /* ---- Z-index ---- */
+  --mk-z-sticky: 10;
+  --mk-z-topbar: 20;
+  --mk-z-sidebar: 30;
+  --mk-z-dropdown: 40;
+  --mk-z-overlay: 50;
+  --mk-z-drawer: 60;
+  --mk-z-modal: 70;
+  --mk-z-popover: 80;
+  --mk-z-toast: 90;
+  --mk-z-tooltip: 100;
+
+  /* ---- Motion ---- */
+  --mk-dur-fast: 120ms;
+  --mk-dur-base: 180ms;
+  --mk-dur-slow: 260ms;
+  --mk-ease: cubic-bezier(0.2, 0, 0, 1);
+  --mk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Density */
+[data-density="compact"] {
+  --mk-row-h: 32px;
+  --mk-cell-px: 10px;
+}
+
+/* Touch: 44px minimum targets on coarse pointers */
+@media (pointer: coarse) {
+  :root {
+    --mk-h-xs: 32px;
+    --mk-h-sm: 40px;
+    --mk-h-md: 44px;
+    --mk-h-lg: 48px;
+    --mk-row-h: 48px;
+  }
+  [data-density="compact"] {
+    --mk-row-h: 44px;
+  }
+}
+
+/* ================= Dark theme ================= */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --mk-bg: #1e2228;
+  --mk-surface: #2a2f37;
+  --mk-surface-2: #353a43;
+  --mk-sunken: #23272e;
+  --mk-hover: rgb(255 255 255 / 0.05);
+  --mk-active: rgb(255 255 255 / 0.09);
+  --mk-selected: rgb(51 120 106 / 0.22);
+  --mk-overlay: rgb(0 0 0 / 0.6);
+
+  --mk-fg: #ecebe7;
+  --mk-fg-muted: #b3afa6;
+  --mk-fg-subtle: #918c82;
+  --mk-fg-disabled: #5e5a52;
+  --mk-fg-inverse: #141311;
+  --mk-link: var(--mk-emerald-300);
+
+  --mk-line: rgb(255 255 255 / 0.09);
+  --mk-line-strong: rgb(255 255 255 / 0.16);
+  --mk-line-subtle: rgb(255 255 255 / 0.05);
+
+  --mk-primary: var(--mk-emerald-400);
+  --mk-primary-hover: var(--mk-emerald-300);
+  --mk-primary-active: var(--mk-emerald-200);
+  --mk-primary-fg: #06150f;
+  --mk-primary-soft: rgb(51 120 106 / 0.2);
+  --mk-primary-soft-fg: var(--mk-emerald-200);
+
+  --mk-accent-soft: rgb(200 169 81 / 0.14);
+  --mk-accent-fg: var(--mk-gold-300);
+
+  --mk-success: #22c55e;
+  --mk-success-soft: rgb(34 197 94 / 0.12);
+  --mk-success-fg: #86efac;
+  --mk-success-line: rgb(34 197 94 / 0.3);
+  --mk-warning: #f59e0b;
+  --mk-warning-soft: rgb(245 158 11 / 0.12);
+  --mk-warning-fg: #fcd34d;
+  --mk-warning-line: rgb(245 158 11 / 0.3);
+  --mk-danger: #ef4444;
+  --mk-danger-hover: #f87171;
+  --mk-danger-soft: rgb(239 68 68 / 0.12);
+  --mk-danger-fg: #fca5a5;
+  --mk-danger-line: rgb(239 68 68 / 0.3);
+  --mk-info: #3b82f6;
+  --mk-info-soft: rgb(59 130 246 / 0.12);
+  --mk-info-fg: #93c5fd;
+  --mk-info-line: rgb(59 130 246 / 0.3);
+  --mk-violet: #8b5cf6;
+  --mk-violet-soft: rgb(139 92 246 / 0.14);
+  --mk-violet-fg: #c4b5fd;
+  --mk-violet-line: rgb(139 92 246 / 0.3);
+  --mk-neutral-soft: rgb(255 255 255 / 0.06);
+  --mk-neutral-fg: #c9c5bc;
+  --mk-neutral-line: rgb(255 255 255 / 0.1);
+
+  --mk-ring: var(--mk-emerald-300);
+  --mk-ring-danger: #f87171;
+
+  --mk-nav-bg: #1a1d22;
+  --mk-nav-fg: #e4e6ea;
+  --mk-nav-fg-muted: #9aa1ab;
+  --mk-nav-hover: rgb(255 255 255 / 0.06);
+  --mk-nav-active-bg: rgb(79 149 133 / 0.22);
+  --mk-nav-active-fg: var(--mk-emerald-200);
+  --mk-nav-line: rgb(255 255 255 / 0.07);
+  --mk-nav-ring: var(--mk-gold-400);
+  --mk-rail-btn: #2a2f37;
+  --mk-radius-panel: 16px;
+  --mk-chart-1: var(--mk-emerald-400);
+  --mk-chart-3: #5b6370;
+  --mk-chart-fill: rgb(79 149 133 / 0.18);
+  --mk-heat-done: var(--mk-emerald-400);
+  --mk-heat-empty: #3a404a;
+
+  --mk-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --mk-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45);
+  --mk-shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.55);
+  --mk-shadow-lg: 0 18px 48px -8px rgb(0 0 0 / 0.7);
+}

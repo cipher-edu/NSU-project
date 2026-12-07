@@ -1,0 +1,319 @@
+/* ═════════════════════════════════════════════════════════
+   Tipografik tizim — butun sayt uchun yagona manba.
+   Display: Fraunces (yengil, optik o'lcham). Matn va UI: Nunito Sans.
+   Shkala: 1.125–1.25 oralig'idagi modulyar; og'irliklar: 300 / 400 / 600 / 700.
+   ═════════════════════════════════════════════════════════ */
+:root {
+  /* O'lcham shkalasi (matn) */
+  --fs-2xs: 0.72rem;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  /* Sarlavhalar (suyuq) */
+  --fs-h6: 1.125rem;
+  --fs-h5: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  --fs-h4: clamp(1.4rem, 1.15rem + 0.9vw, 1.9rem);
+  --fs-h3: clamp(1.7rem, 1.25rem + 1.6vw, 2.6rem);
+  --fs-h2: clamp(2.2rem, 1.4rem + 3.2vw, 4.4rem);
+  --fs-h1: clamp(2.8rem, 1.4rem + 5.6vw, 7rem);
+  /* Satr balandligi va oraliq */
+  --lh-body: 1.7;
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --ls-display: -0.025em;
+  --ls-label: 0.2em;
+  --measure-prose: 62ch;
+}
+
+html {
+  font-optical-sizing: auto;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  font-feature-settings: "kern", "liga", "calt";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sarlavhalar */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 300;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+}
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.015em;
+}
+h4 {
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h5 {
+  font-size: var(--fs-h5);
+}
+h6 {
+  font-size: var(--fs-h6);
+}
+
+/* Matn */
+p {
+  text-wrap: pretty;
+}
+.lead {
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.6;
+  font-weight: 400;
+}
+small {
+  font-size: var(--fs-xs);
+}
+strong,
+b {
+  font-weight: 700;
+}
+em,
+i {
+  font-style: italic;
+}
+
+/* Yorliqlar — yagona uslub */
+.eyebrow,
+.tag,
+.npill,
+.crumbs,
+.nkicker,
+.m-label,
+.m-date,
+th,
+.sidenav h2 {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+}
+.sidenav h2 {
+  font-size: var(--fs-2xs);
+  letter-spacing: var(--ls-label);
+}
+
+/* Interfeys elementlari */
+.btn,
+.m-btn,
+.m-link,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans), sans-serif;
+}
+.btn,
+.m-btn,
+.m-link {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.nav__top,
+.nav__plain a {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.brand b {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.brand small {
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.06em;
+}
+
+/* Raqamlar */
+.m-figure dt,
+.stat strong,
+dt,
+time,
+td,
+.ncard__count {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Maqola matni */
+.prose,
+.nprose {
+  font-size: var(--fs-md);
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--text);
+}
+.prose > p,
+.prose > ul,
+.prose > ol,
+.nprose > p {
+  max-width: var(--measure-prose);
+}
+.prose h2,
+.b-heading {
+  font-size: var(--fs-h3);
+  font-weight: 300;
+  line-height: var(--lh-snug);
+}
+.prose h3 {
+  font-size: var(--fs-h4);
+  font-weight: 300;
+}
+.prose h4 {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.prose strong,
+.nprose strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+.prose blockquote,
+.b-quote {
+  font-family: var(--font-display), serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: var(--fs-h5);
+  line-height: 1.4;
+}
+.prose a:not(.cell),
+.nprose a {
+  font-weight: 600;
+}
+
+/* Jadval */
+table {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+th {
+  text-align: left;
+}
+
+/* Kartalar va bloklar */
+.b-card h3,
+.b-feature h3,
+.b-person h3,
+.ncard h3,
+.nlead h2,
+.nlead h3 {
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+.b-card p,
+.ncard p,
+.b-feature p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Ichki sahifa sarlavhasi */
+.page__hero h1,
+.npage .page__hero h1 {
+  font-size: clamp(2.6rem, 1.2rem + 5.8vw, 6.6rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.page__hero .lead {
+  max-width: 44em;
+}
+
+/* Footer */
+
+/* Bosh sahifa */
+.m-title {
+  font-size: var(--fs-h2);
+}
+.m-statement {
+  font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4.6rem);
+}
+.m-news__lead h3,
+.m-cards h3,
+.m-news__list h3 {
+  font-weight: 300;
+}
+.m-news__lead h3 {
+  font-size: var(--fs-h3);
+}
+.m-cards h3 {
+  font-size: var(--fs-h4);
+}
+.m-news__list h3 {
+  font-size: var(--fs-h5);
+}
+.m-figure dt {
+  font-weight: 200;
+}
+.m-figure dd,
+.hlist__n {
+  letter-spacing: var(--ls-label);
+}
+.hlist b {
+  font-size: var(--fs-h3);
+  font-weight: 300;
+}
+.hlist small {
+  font-size: var(--fs-sm);
+}
+
+.b-stats__head h2 {
+  font-size: var(--fs-h3);
+  text-transform: none;
+  letter-spacing: -0.015em;
+}
+.b-stats__head p {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Ruscha bosh sarlavha uzunroq — kampus kadri va matn o'qilishi uchun kichikroq. */
+html[lang="ru"] .journey__sticky h1 {
+  font-size: clamp(2.1rem, 1.1rem + 3.9vw, 5rem);
+}

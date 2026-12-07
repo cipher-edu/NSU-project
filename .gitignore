@@ -1,0 +1,30 @@
+# NSU-project: navdu-web (sayt) + navdu-admin (admin panel)
+# Env fayllari foydalanuvchi qarori bilan repozitoriyaga kiritilgan (git add -f).
+
+# Boshqa loyiha va zaxiralar
+/karvon/
+*.tar.gz
+*.zip
+
+# Bog'liqliklar va build
+node_modules/
+.next/
+.next-qa/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Lokal ma'lumot
+.data/
+uploads/
+coverage/
+test-results/
+playwright-report/
+*.log
+
+# Muharrir / AI sozlamalari
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

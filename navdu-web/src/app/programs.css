@@ -1,0 +1,277 @@
+/* Ta'lim yo'nalishlari ro'yxati va dastur sahifasi. */
+.progs__lead {
+  margin-bottom: 18px;
+  color: var(--muted);
+  max-width: 68ch;
+}
+.progs__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.progs__tools input {
+  flex: 1 1 280px;
+  min-width: 0;
+  padding: 13px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  color: var(--navy);
+}
+.progs__tools select {
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  color: var(--navy);
+  max-width: 100%;
+}
+.progs__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.progs__group > span {
+  flex: 0 0 100%;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.progs__group button {
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--navy);
+  cursor: pointer;
+}
+.progs__group button small {
+  margin-left: 4px;
+  opacity: 0.65;
+}
+.progs__group button[aria-pressed="true"] {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--paper);
+}
+.progs__group button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.progs__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 4px 0 12px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.progs__status button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.progs__meta {
+  display: grid;
+  justify-items: end;
+}
+.progs__hits {
+  grid-column: 2 / -1;
+  font-size: var(--fs-sm);
+  color: var(--accent-ink);
+}
+.progs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.progs__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.progs__link {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 9ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 16px 4px;
+  color: var(--navy);
+  text-decoration: none;
+}
+.progs__link:hover b {
+  color: var(--sec-ink, var(--primary));
+}
+.progs__code,
+.progs__meta {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.progs__pdf {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+}
+.progs__pdf:hover {
+  background: var(--navy);
+  color: var(--paper);
+}
+.progs__empty {
+  padding: 18px 4px;
+  color: var(--muted);
+}
+
+.prog {
+  display: grid;
+  gap: clamp(32px, 4vw, 52px);
+  min-width: 0;
+}
+.prog > * {
+  min-width: 0;
+}
+.prog__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.prog__facts div {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.prog__facts dt {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.prog__facts dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+  color: var(--navy);
+}
+.prog__toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.prog__toc a {
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  color: var(--navy);
+  text-decoration: none;
+}
+.prog__toc a:hover {
+  background: var(--paper);
+}
+.prog__sec {
+  scroll-margin-top: 110px;
+}
+.prog .prose {
+  max-width: none;
+}
+.prog-scroll {
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.prog-scroll table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.prog-scroll th,
+.prog-scroll td {
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.prog-scroll tr:last-child td {
+  border-bottom: 0;
+}
+.prog-scroll th {
+  background: var(--sec-soft, var(--primary-50));
+  color: var(--navy);
+}
+.prog-table--num td:first-child {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.prog-terms li {
+  display: grid;
+  gap: 2px;
+}
+.prog__apply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+.prog__download {
+  font-weight: 600;
+}
+
+/* Menyudagi havola ro‘yxatga tushganda sarlavha tepadagi panel ostida qolmasin. */
+#yonalishlar {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 640px) {
+  .progs__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .progs__meta {
+    justify-items: start;
+  }
+  .progs__hits {
+    grid-column: auto;
+  }
+  .progs__group {
+    flex-wrap: nowrap;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    padding-top: 26px;
+  }
+  .progs__group > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .progs__group button {
+    flex: none;
+  }
+}

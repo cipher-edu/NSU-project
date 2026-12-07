@@ -1,0 +1,211 @@
+/* Vizual matn muharriri (RichTextEditor.tsx). Ranglar admin tokenlaridan (yorug'/qorong'u tema). */
+.rte {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--mk-line, #d9dedb);
+  border-radius: var(--mk-radius-md, 8px);
+  background: var(--mk-surface, #fff);
+  overflow: hidden;
+}
+.rte:focus-within {
+  border-color: var(--mk-primary, #1f7a5c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mk-primary, #1f7a5c) 18%, transparent);
+}
+.rte--invalid {
+  border-color: var(--mk-danger, #c0392b);
+}
+.rte--disabled {
+  opacity: 0.7;
+}
+
+.rte__bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--mk-line, #d9dedb);
+  background: var(--mk-surface-2, #f6f8f7);
+}
+.rte__btn,
+.rte__mode,
+.rte__linkbar button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rte__btn:hover:not(:disabled),
+.rte__mode:hover,
+.rte__linkbar button:hover {
+  background: var(--mk-hover, rgba(0, 0, 0, 0.06));
+}
+.rte__btn.is-active {
+  background: color-mix(in srgb, var(--mk-primary, #1f7a5c) 16%, transparent);
+  border-color: color-mix(in srgb, var(--mk-primary, #1f7a5c) 40%, transparent);
+  color: var(--mk-primary, #1f7a5c);
+}
+.rte__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.rte__mode {
+  border-color: var(--mk-line, #d9dedb);
+  font-size: 12px;
+}
+.rte__select {
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--mk-line, #d9dedb);
+  border-radius: 6px;
+  background: var(--mk-surface, #fff);
+  color: inherit;
+  font-size: 13px;
+}
+.rte__sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--mk-line, #d9dedb);
+}
+.rte__spacer {
+  flex: 1;
+}
+.rte__hint {
+  padding: 0 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.rte__note {
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: color-mix(in srgb, #f0b429 16%, transparent);
+  border-bottom: 1px solid var(--mk-line, #d9dedb);
+}
+.rte__linkbar {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--mk-line, #d9dedb);
+}
+.rte__linkbar input {
+  flex: 1;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--mk-line, #d9dedb);
+  border-radius: 6px;
+  background: var(--mk-surface, #fff);
+  color: inherit;
+  font-size: 13px;
+}
+.rte__linkbar button {
+  border-color: var(--mk-line, #d9dedb);
+}
+
+.rte__code {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: inherit;
+  font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ── Tahrir maydoni: saytdagi matnga yaqin ko'rinish ── */
+.rte__area {
+  cursor: text;
+}
+.rte__content {
+  min-height: inherit;
+  padding: 12px 14px;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.rte__content > * + * {
+  margin-top: 0.75em;
+}
+.rte__content h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.rte__content h3 {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+.rte__content h4 {
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.rte__content a {
+  color: var(--mk-primary, #1f7a5c);
+  text-decoration: underline;
+}
+.rte__content ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.rte__content ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.rte__content li > p {
+  margin: 0;
+}
+.rte__content blockquote {
+  padding-left: 12px;
+  border-left: 3px solid var(--mk-primary, #1f7a5c);
+  font-style: italic;
+  opacity: 0.9;
+}
+.rte__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.rte__content img.ProseMirror-selectednode {
+  outline: 3px solid var(--mk-primary, #1f7a5c);
+}
+.rte__content hr {
+  border: 0;
+  border-top: 1px solid var(--mk-line, #d9dedb);
+}
+.rte__content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.rte__content th,
+.rte__content td {
+  padding: 6px 8px;
+  border: 1px solid var(--mk-line, #d9dedb);
+  vertical-align: top;
+}
+.rte__content th {
+  background: var(--mk-surface-2, #f6f8f7);
+  font-weight: 600;
+  text-align: left;
+}
+.rte__content .selectedCell {
+  background: color-mix(in srgb, var(--mk-primary, #1f7a5c) 12%, transparent);
+}
+.rte__content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
