@@ -5,7 +5,8 @@
 | `navdu-web/` | Sayt (UZ / RU / EN). Kontentni admin API'dan oladi; API ishlamasa `src/content/*.json` zaxirasi | Next.js 16 | 3060 |
 | `navdu-admin/` | Admin panel + REST API: menyu, bosh sahifa, footer, sahifalar (blok konstruktori), yangiliklar, ta'lim dasturlari, arizalar, media, interfeys matnlari, foydalanuvchilar, audit | Next.js 15, PostgreSQL, Drizzle | 3100 |
 
-Batafsil shartnoma (ma'lumotlar modeli, API, rollar): [`navdu-admin/docs/NAVDU-CONTRACT.md`](navdu-admin/docs/NAVDU-CONTRACT.md).
+**Arxitektura (diagrammalar, ma'lumot oqimlari, baza, API, xavfsizlik): [`ARCHITECTURE.md`](ARCHITECTURE.md).**
+Jamoa shartnomasi: [`navdu-admin/docs/NAVDU-CONTRACT.md`](navdu-admin/docs/NAVDU-CONTRACT.md).
 
 ## Docker'da ishga tushirish
 
